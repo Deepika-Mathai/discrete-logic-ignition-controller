@@ -1,0 +1,15 @@
+Component,Part/Value,Quantity,Role,Cost (INR)
+Quad 2-Input AND Gate IC,7408,3,4-bit combinational password verification (1110),60
+Hex Inverter (NOT Gate IC),7404,2,Logic inversion for password matching and control signals,40
+Quad 2-Input OR Gate IC,7432,1,Combinational lock and reset gating,20
+Presettable Decade Counter,74190,1,BCD down-counter (9 to 0),40
+BCD-to-7-Segment Driver,7447,1,Active-low decoder driving 7-segment display,30
+Timer IC,NE555,1,~1 Hz astable clock generator,13
+Voltage Regulator,LM7805,1,Regulated 5V power rail,15
+7-Segment Display,Common Anode,1,Countdown readout (9 to 0),10
+Indicator LEDs,5mm LED,2,Armed and Igniter indicators,2
+LED Current-Limiting Resistors,1 kOhm,2,Current limiting for indicator LEDs,1
+Passive Components Pack,"8x 10kOhm, R1 10kOhm, R2 68kOhm, C1 10uF, C2 10nF, 7x 330Ohm",19,Pull-downs / NE555 timing & bypass / segment limiting,20
+Breadboards,Full-size,2,Solderless circuit assembly,160
+Jumper Wires,Solid-core / M-M,1 set,Connections and hardwired 5V/GND password inputs,60
+TOTAL,,,,471
