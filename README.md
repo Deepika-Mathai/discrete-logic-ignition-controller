@@ -6,10 +6,9 @@ This hardware-based ignition controller uses standard 74-series logic chips and 
 
 ## Demo
 
-<!-- Drag and drop your demo video (.mp4 under 10 MB) directly into GitHub's web editor for an inline player, or link an unlisted YouTube video -->
-> **[Watch the Hardware Demo Video](media/demo-video.mp4)**
+> **[Watch the Hardware Demo Video](media/demo.mp4)**
 
-![Breadboard Prototype](media/breadboard-top-view.jpg)
+![Breadboard Prototype](media/breadboard-topview.jpeg)
 
 ---
 
@@ -25,9 +24,9 @@ The circuit operates in two linked stages—a **combinational password lock** an
 | **Fail-Safe Abort** | Changed from `1110` at any time | OFF | Resets to `9` | OFF | Instant shutdown and hardware reset back to `9`. |
 
 ### Key Features
-* **100% Discrete Hardware:** Zero microcontrollers, firmware, or software dependencies.
-* **Active Fail-Safe:** Breaking or altering the input sequence at any point during countdown or ignition immediately cuts the `Armed` and `Igniter` signals and snaps the counter back to `9`.
-* **Regulated Power Rail:** Powered via an `LM7805` voltage regulator to provide a stable `5V` supply across all TTL logic gates.
+- **100% Discrete Hardware:** Zero microcontrollers, firmware, or software dependencies.
+- **Active Fail-Safe:** Breaking or altering the input sequence at any point during countdown or ignition immediately cuts the `Armed` and `Igniter` signals and snaps the counter back to `9`.
+- **Regulated Power Rail:** Powered via an `LM7805` voltage regulator to provide a stable `5V` supply across all TTL logic gates.
 
 ---
 
@@ -50,6 +49,8 @@ The circuit operates in two linked stages—a **combinational password lock** an
 | Connecting / Jumper Wires | Solid-core / M-M | 1 set | Interconnections and hardwired 5V/GND password inputs | 60 |
 | **Total** | | | | **₹471** |
 
+> Downloadable version: [`docs/bom.csv`](docs/bom.csv)
+
 ---
 
 ## Circuit Design & Calculations
@@ -61,28 +62,31 @@ $$f = \frac{1.44}{(R_1 + 2R_2) \times C_1} = \frac{1.44}{(10\,\text{k}\Omega + 2
 
 $$T = 0.693 \times (R_1 + 2R_2) \times C_1 = 0.693 \times 146\,\text{k}\Omega \times 10\,\mu\text{F} \approx 1.01\,\text{s}$$
 
-* **Time HIGH ($T_H$):** $0.693 \times (R_1 + R_2) \times C_1 \approx 0.54\,\text{s}$
-* **Time LOW ($T_L$):** $0.693 \times R_2 \times C_1 \approx 0.47\,\text{s}$
-* **Duty Cycle:** $\frac{R_1 + R_2}{R_1 + 2R_2} = \frac{78}{146} \approx 53.4\%$
+- **Time HIGH ($T_H$):** $0.693 \times (R_1 + R_2) \times C_1 \approx 0.54\,\text{s}$
+- **Time LOW ($T_L$):** $0.693 \times R_2 \times C_1 \approx 0.47\,\text{s}$
+- **Duty Cycle:** $\frac{R_1 + R_2}{R_1 + 2R_2} = \frac{78}{146} \approx 53.4\%$
 
 ### 2. Resistor Selection Rationale
-* **`1 kΩ` for Status LEDs:** With a `5V` supply and a `~2V` LED forward voltage drop, `1 kΩ` limits current to `~3 mA` ($I = \frac{5\text{V} - 2\text{V}}{1000\,\Omega}$), keeping the LED visible without overloading 74-series TTL gate outputs.
-* **`330 Ω` per 7-Segment Pin:** Giving each segment its own resistor supplies `~9 mA` per LED die, ensuring uniform brightness whether displaying `1` (2 segments) or `8` (7 segments).
-* **`10 kΩ` Pull-Down Resistors:** Prevents floating logic inputs by pulling open lines cleanly to `0V`. When an input jumper is connected to `5V`, the resistor only draws `0.5 mA` ($I = \frac{5\text{V}}{10\,\text{k}\Omega}$), preventing rail sag or wasted power.
+- **`1 kΩ` for Status LEDs:** With a `5V` supply and a `~2V` LED forward voltage drop, `1 kΩ` limits current to `~3 mA` ($I = \frac{5\text{V} - 2\text{V}}{1000\,\Omega}$), keeping the LED visible without overloading 74-series TTL gate outputs.
+- **`330 Ω` per 7-Segment Pin:** Giving each segment its own resistor supplies `~9 mA` per LED die, ensuring uniform brightness whether displaying `1` (2 segments) or `8` (7 segments).
+- **`10 kΩ` Pull-Down Resistors:** Prevents floating logic inputs by pulling open lines cleanly to `0V`. When an input jumper is connected to `5V`, the resistor only draws `0.5 mA` ($I = \frac{5\text{V}}{10\,\text{k}\Omega}$), preventing rail sag or wasted power.
 
 ---
 
 ## Schematics
 
-<!-- Add your circuit diagram / block diagram files to the schematics/ folder -->
-![Circuit Schematic](schematics/circuit-schematic.png)
+### Circuit Schematic
+![Circuit Schematic](schematics/LCD_schematic.png)
+
+### Block Diagram
+![System Block Diagram](schematics/blockdiagram.png)
 
 ---
 
 ## Hardware Debugging & Lessons Learned
 
-* **Eliminating Mechanical Contact Glitches:** Standard DIP switches initially caused intermittent logic failures due to loose mechanical contact inside worn breadboard spring clips. Replacing the DIP switch with solid-core jumper wires—while keeping the `10 kΩ` pull-down resistors in place—eliminated bounce and floating-pin noise completely.
-* **Signal Integrity Verification:** Probing each combinational stage sequentially with a multimeter (`5.0V` solid HIGH / `0.0V` solid LOW) isolated mechanical input faults from gate-level logic errors and verified stable `LM7805` rail regulation under load.
+- **Eliminating Mechanical Contact Glitches:** Standard DIP switches initially caused intermittent logic failures due to loose mechanical contact inside worn breadboard spring clips. Replacing the DIP switch with solid-core jumper wires—while keeping the `10 kΩ` pull-down resistors in place—eliminated bounce and floating-pin noise completely.
+- **Signal Integrity Verification:** Probing each combinational stage sequentially with a multimeter (`5.0V` solid HIGH / `0.0V` solid LOW) isolated mechanical input faults from gate-level logic errors and verified stable `LM7805` rail regulation under load.
 
 ---
 
