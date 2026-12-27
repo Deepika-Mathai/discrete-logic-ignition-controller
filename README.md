@@ -72,6 +72,24 @@ $$T = 0.693 \times (R_1 + 2R_2) \times C_1 = 0.693 \times 146\,\text{k}\Omega \t
 - **`10 kΩ` Pull-Down Resistors:** Prevents floating logic inputs by pulling open lines cleanly to `0V`. When an input jumper is connected to `5V`, the resistor only draws `0.5 mA` ($I = \frac{5\text{V}}{10\,\text{k}\Omega}$), preventing rail sag or wasted power.
 
 ---
+## Simulation
+
+Before breadboard assembly, the combinational password lock (`1110`) and sequential `74190` countdown logic were verified in **[Digital](https://github.com/hneemann/Digital)** (H. Neemann's digital logic simulator).
+
+- **Simulation File:** [`simulation/ignition-controller.dig`](simulation/ignition-controller.dig)
+
+### 1. Locked / Mismatch State
+![Simulation - Locked State](simulation/reset.png)
+
+### 2. Armed & Counting (`1110`)
+![Simulation - Armed and Counting](simulation/armed.png)
+
+### 3. Ignition Triggered (`t = 0`)
+![Simulation - Ignition State](simulation/ignition.png)
+
+> *Hardware vs. Simulation Note: The Digital simulation uses an ideal clock source to validate the combinational lock, BCD countdown, and instant fail-safe reset. On the physical breadboard, this clock is implemented with the `NE555` astable multivibrator (~1 Hz).*
+
+
 
 ## Schematics
 
