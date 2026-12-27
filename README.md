@@ -1,0 +1,2 @@
+# discrete-logic-ignition-controller
+This hardware-based ignition controller uses standard 74-series logic chips and a 555 timer to verify a 4-bit binary password without relying on microcontrollers or software. Entering the correct sequence arms the system and initiates an automatic countdown to trigger an igniter at zero, while any incorrect input instantly aborts the launch and resets the timer to nine.
